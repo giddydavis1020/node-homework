@@ -115,7 +115,7 @@ exports.bulkCreate = async (req, res, next) => {
 
 exports.index = async (req, res, next) => {
   if (!req.user?.id) {
-    return res.status(401).json({ message: "Unauthorized" });
+    throw new TypeError("User ID is required");
   }
 
   const { page: rawPage = 1, limit: rawLimit = 10, find } = req.query;
