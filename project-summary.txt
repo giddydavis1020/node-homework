@@ -1,1 +1,90 @@
+Project Deployment URL:
 https://node-homework-1.onrender.com/
+
+PROJECT SUMMARY
+
+This project is a full-stack task management application built with React, Node.js, Express, and PostgreSQL. In addition to the required functionality, I implemented several backend enhancements, including analytics endpoints, bulk task creation, task prioritization, pagination, and case-insensitive search.
+
+AUTHENTICATION AND TESTING
+
+The following endpoints can be tested using Postman. Register or log in using POST /api/users/register or POST /api/users/logon. Ensure Postman retains the JWT authentication cookie. For protected POST, PATCH, and DELETE requests, include the X-CSRF-TOKEN header containing the CSRF token returned during authentication.
+
+ADDITIONAL FEATURES
+
+1. User Analytics
+
+Method: GET
+Endpoint: /api/analytics/users/:id
+
+Replace :id with a valid user ID. This endpoint returns task statistics for the specified user.
+
+2. User Statistics with Pagination
+
+Method: GET
+Endpoint: /api/analytics/users?page=1&limit=10
+
+This endpoint returns users with their associated task statistics and supports pagination through the page and limit query parameters.
+
+3. Analytics Task Search
+
+Method: GET
+Endpoint: /api/analytics/tasks/search?q=Meeting
+
+This endpoint searches tasks using the supplied q query parameter and demonstrates raw SQL search functionality.
+
+4. Bulk Task Creation
+
+Method: POST
+Endpoint: /api/tasks/bulk
+Content-Type: application/json
+Required Header: X-CSRF-TOKEN
+
+Example request body:
+
+{
+  "tasks": [
+    {
+      "title": "Meeting preparation",
+      "priority": "high"
+    },
+    {
+      "title": "Meeting notes",
+      "priority": "medium"
+    }
+  ]
+}
+
+Verify that both tasks are successfully created by sending a GET request to /api/tasks.
+
+5. Task Pagination and Case-Insensitive Search
+
+Method: GET
+Endpoint: /api/tasks?page=1&limit=1&find=MEETING
+
+This endpoint supports the following optional query parameters:
+
+- page: The requested page number.
+- limit: The number of results per page (1–100).
+- find: A case-insensitive task search term.
+
+After creating the example tasks above, send this request and verify that matching tasks are returned along with pagination metadata.
+
+6. Task Prioritization
+
+Method: POST
+Endpoint: /api/tasks
+Content-Type: application/json
+Required Header: X-CSRF-TOKEN
+
+Example request body:
+
+{
+  "title": "Complete final project",
+  "priority": "high"
+}
+
+Verify that the created task contains the assigned priority. Supported priority values include low, medium, and high.
+
+AUTOMATED TESTING
+
+The project includes automated tests covering authentication, security, task management, analytics, pagination, search, and bulk task creation. All automated tests passed before submission.
